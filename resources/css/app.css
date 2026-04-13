@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap') layer(base);
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-*: initial;
+  --font-outfit: Outfit, sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --color-white: #ffffff;
+  --color-black: #101828;
+
+  --color-brand-500: #465fff;
+
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d0d5dd;
+  --color-gray-700: #344054;
+  --color-gray-800: #1d2939;
+  --color-gray-900: #101828;
+
+  --color-success-500: #12b76a;
+  --color-error-500: #f04438;
+
+  --shadow-theme-sm: 0px 1px 3px rgba(16, 24, 40, 0.1);
+  --shadow-theme-md: 0px 4px 8px rgba(16, 24, 40, 0.1);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  body {
+    @apply relative font-normal font-outfit bg-gray-100;
+  }
+}
+
+/* Sidebar Menu */
+@utility menu-item {
+  @apply flex items-center w-full gap-3 px-3 py-2 rounded-lg text-sm;
+}
+
+@utility menu-item-active {
+  @apply bg-brand-500 text-white;
+}
+
+@utility menu-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100;
+}
+
+@utility menu-item-icon-active {
+  @apply text-white;
+}
+
+@utility menu-item-icon-inactive {
+  @apply text-gray-500;
+}
+
+@utility menu-dropdown-item {
+  @apply flex items-center gap-3 px-3 py-2 text-sm rounded-lg;
+}
+
+@utility menu-dropdown-item-active {
+  @apply bg-brand-500 text-white;
+}
+
+@utility menu-dropdown-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100;
+}
